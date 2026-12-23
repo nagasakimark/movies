@@ -1,5 +1,6 @@
 // After the premiere: reporters ask real questions about the film, and the student answers.
-import * as T3 from 'three'; import { h, $, btn, ic, en, screen, wait, stars } from './ui.js'; import { G, view, halt, sfx, music, K, pose } from './game.js'; import { pic } from './pics.js'; import { S, T, save, helpFor, shuffle, rnd } from './save.js'; import { STARS } from './stars.js'; import { questions } from './quiz.js'; import { blocks, kind } from './english.js'; import { blockLine } from './blocks.js';
+import * as T3 from 'three'; import { h, $, btn, ic, en, screen, wait, stars } from './ui.js'; import { G, view, halt, sfx, music, K, pose } from './game.js'; import { pic } from './pics.js'; import { S, T, save, helpFor, shuffle, rnd } from './save.js'; import { STARS } from './stars.js'; import { questions, PICOF } from './quiz.js'; import { slotPic } from './pics.js'; import { blocks, kind } from './english.js'; import { blockLine } from './blocks.js';
+const picOf = t => /^Yes, /.test(t) ? pic('yn:yes') : /^No, /.test(t) ? pic('yn:no') : PICOF[t] ? pic(slotPic(...PICOF[t])) : null;
 const V = (x, y, z) => new T3.Vector3(x, y, z);
 // o: { pics, rival, n, done(right, total) }
 export function interview(film, o = {}) {
@@ -10,11 +11,11 @@ export function interview(film, o = {}) {
   const ask = async () => {
     if (off) return; if (i >= qs.length) { clearInterval(flash); S.qa += right; save(); pose(a, 'star'); st.burst('confetti', V(.4, 1.8, 1), 40); sfx('applause'); await wait(500); if (!off) o.done(right, qs.length); return; }
     const q = qs[i]; G.iv = q; [...dots.children].forEach((d, j) => d.className = j < i ? d.className : j === i ? 'now' : ''); pose(a, 'idle'); a.look = null; pose(rep, 'hold'); shot(); sfx('page'); await wait(200); if (off) return; sfx('squeak'); let miss = 0;
-    const hint = h('small.qja', q.ja), qh = h('div.qq', pic('noun:penguin'), h('div.qb', h('p', { lang: 'en' }, q.q.split(' ').map((t, n) => h('span', { style: `--d:${n * .12}s` }, t + ' '))), hint), btn('white', 'eye', 'ヒント', () => { hint.classList.add('on'); const e = evid(q); if (e && !$('.evid', pan)) qh.append(e); }, { cls: 'mini' }));
+    const easy = S.grade < 5 && !T.teacher; const hint = h('small.qja' + (easy ? '.on' : ''), q.ja), qh = h('div.qq', pic('noun:penguin'), h('div.qb', h('p', { lang: 'en' }, q.q.split(' ').map((t, n) => h('span', { style: `--d:${n * .12}s` }, t + ' '))), hint), btn('white', 'eye', 'ヒント', () => { hint.classList.add('on'); pan.classList.add('pics'); const e = evid(q); if (e && !$('.evid', pan)) qh.append(e); }, { cls: 'mini' }));
     const ok = async () => { if (off) return; const first = miss === 0; if (first) right++; dots.children[i].className = first ? 'on' : 'half'; sfx(first ? 'good' : 'ding'); pose(a, first ? 'cheer' : 'wave'); near(); st.burst(first ? 'heart' : 'star', a.headPos(), first ? 14 : 6); if (first) sfx('camera'); pan.replaceChildren(qh, h('div.said', h('p', { lang: 'en' }, blocks(q.a).map(b => h('span.chip.' + kind(b), b))), h('small', q.aj))); await wait(1350); i++; ask(); };
-    const lvl = q.w.length > 1 && blocks(q.a).length > 2 && !o.rival ? helpFor(q.l.p) : 'card'; const no = () => { miss++; pose(rep, 'think'); pose(a, 'nervous'); hint.classList.add('on'); const e = evid(q); if (e && !$('.evid', pan)) qh.append(e); };
+    const lvl = q.w.length > 1 && blocks(q.a).length > 2 && !o.rival ? helpFor(q.l.p) : 'card'; pan.classList.toggle('pics', easy); const no = () => { miss++; pan.classList.add('pics'); pose(rep, 'think'); pose(a, 'nervous'); hint.classList.add('on'); const e = evid(q); if (e && !$('.evid', pan)) qh.append(e); };
     if (lvl !== 'card') { pan.replaceChildren(qh, blockLine(q.a, { onOk: () => setTimeout(ok, 250), onMiss: no })); return; }
-    pan.replaceChildren(qh, h('div.anss', shuffle([q.a, ...q.w]).map(t => h('button.ans', { type: 'button', on: e => { const b = e.currentTarget; if (b.disabled || el._b) return; if (t === q.a) { el._b = 1; b.classList.add('ok'); setTimeout(() => { el._b = 0; ok(); }, 260); } else { sfx('nope'); b.disabled = true; b.classList.add('no'); no(); } } }, en(t)))));
+    pan.replaceChildren(qh, h('div.anss', shuffle([q.a, ...q.w]).map(t => h('button.ans', { type: 'button', on: e => { const b = e.currentTarget; if (b.disabled || el._b) return; if (t === q.a) { el._b = 1; b.classList.add('ok'); setTimeout(() => { el._b = 0; ok(); }, 260); } else { sfx('nope'); b.disabled = true; b.classList.add('no'); no(); } } }, picOf(t), en(t)))));
   };
   ask(); return el;
 }
