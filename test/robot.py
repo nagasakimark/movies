@@ -51,6 +51,8 @@ class Bot:
                 if g.evaluate("document.querySelector('.comp')?.dataset.step")=='key': g.fill('.type',a); g.wait_for_timeout(120); s.tap('.btn.go',0,400)
             elif st=='build':
                 if s.r.random()>s.good: s.tap('.pool button',0,60); s.tap('.pool button',0,60) if s.n('.pool button') else 0; s.tap('.btn.go',0,500) if s.n('.btn.go') else 0; s.shot('cut')
+                g.wait_for_timeout(100)
+                if g.evaluate("document.querySelector('.comp')?.dataset.step!=='build'||!!document.querySelector('.rolling')"): continue
                 while s.n('.rail button'): s.tap('.rail button',0,40)
                 s.shot('build'); s.blocks("__a.G.C.answer()",'.comp .pool button'); s.tap('.btn.go',0,300) if s.n('.btn.go') else 0
         print('   ',g.evaluate("__a.G.C.film.type"),guard,g.evaluate("JSON.stringify(__a.G.C.film.lines.map(l=>[l.p,l.s,l.o,l.w,l.adj,l.q,l.by].filter(Boolean).join(' ')))"))
