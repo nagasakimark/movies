@@ -13,11 +13,11 @@ export const ic = (n, c = '') => h('i.ic' + (c ? '.' + c : ''), { html: IC[n] })
 export function btn(kind, icon, label, on, o = {}) { const b = h('button.btn.' + kind + (o.cls ? '.' + o.cls : ''), { type: 'button', title: o.title, on: e => { if (b.disabled) return; sfx(o.sfx || 'tap'); on?.(e, b); } }, icon && ic(icon), label && (label instanceof Node ? label : h('span', { html: label }))); if (o.disabled) b.disabled = true; return b; }
 export const en = (t, c = '') => h('span.en' + (c && '.' + c), { lang: 'en' }, t), ja = (t, c = '') => h('span.ja' + (c && '.' + c), { lang: 'ja' }, t);
 export const root = () => $('#ui');
-let cur; export function screen(name, ...kids) { const e = h('section.screen.' + name, ...kids); const r = root(); const old = [...r.children].filter(c => c.classList.contains('screen')); old.forEach(o => { o._off?.(); o.remove(); }); r.querySelectorAll('.modal').forEach(m => m.remove()); r.append(e); cur = e; document.body.dataset.s = name; return e; }
+let cur; export function screen(name, ...kids) { const e = h('section.screen.' + name, ...kids); const r = root(); const old = [...r.children].filter(c => c.classList.contains('screen')); old.forEach(o => { o._off?.(); o.remove(); }); r.querySelectorAll('.modal').forEach(m => m.remove()); r.append(e); cur = e; document.body.dataset.s = name.split('.')[0]; return e; }
 export const screenEl = () => cur;
 export function modal(o, ...kids) { const w = h('div.modal' + (o.cls ? '.' + o.cls : ''), { on: e => { if (e.target === w && !o.stay) close(); } }, h('div.win', !o.stay && h('button.x', { type: 'button', 'aria-label': 'とじる', on: () => { sfx('back'); close(); } }, ic('close')), o.title && h('h2', { html: o.title }), h('div.body', ...kids))); const close = () => { w.classList.add('out'); setTimeout(() => w.remove(), 180); o.onclose?.(); }; root().append(w); sfx('page'); w.close = close; return w; }
 export function ask(q, yes, no, onyes) { const m = modal({ cls: 'ask' }, h('p.big', { html: q }), h('div.row', btn('white', null, no, () => m.close()), btn('red', null, yes, () => { m.close(); onyes(); }))); }
 export function toast(t, icon = 'star') { const e = h('div.toast', ic(icon), h('span', { html: t })); root().append(e); setTimeout(() => e.classList.add('out'), 2400); setTimeout(() => e.remove(), 2800); }
-export const wait = ms => new Promise(r => setTimeout(r, ms));
+export const wait = ms => new Promise(r => setTimeout(r, ms / (window.__fast || 1)));
 export const stars = (n, of = 5) => h('span.stars', { 'aria-label': n + ' stars' }, Array.from({ length: of }, (_, i) => ic('star', i < n ? 'on' : 'off')));
 export const isWide = () => innerWidth / innerHeight > 1.05;

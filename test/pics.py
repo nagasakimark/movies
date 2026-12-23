@@ -1,0 +1,8 @@
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    pg=await b.new_page(viewport={'width':1600,'height':900}); pg.on('console',lambda m:print('LOG',m.text[:400]) if 'GPU stall' not in m.text and 'GL Driver' not in m.text else None); pg.on('pageerror',lambda e:print('ERR',str(e)[:900]))
+    await pg.set_content('<body style="margin:0;background:#fff"></body>'); await pg.add_script_tag(path='shots/pics.js'); print(await pg.evaluate('run()')); await pg.locator('.sh').screenshot(path='shots/pics.png'); await b.close()
+asyncio.run(main())

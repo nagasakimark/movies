@@ -1,0 +1,8 @@
+// "Put the words in order", used in the interview and in the shop.
+import { h, btn } from './ui.js'; import { blocks, decoys, kind, check, TIPS } from './english.js'; import { shuffle } from './save.js'; import { sfx } from './audio.js';
+export function blockLine(sentence, { onOk, onMiss, extra = [], line } = {}) {
+  const tg = blocks(sentence), pool0 = shuffle([...tg, ...extra, ...(line && tg.length > 2 ? decoys(line, null, tg).slice(0, 1) : [])]).map((t, i) => ({ t, i })); if (pool0.length > 1 && pool0.slice(0, tg.length).map(x => x.t).join() === tg.join()) pool0.reverse(); let bl = [], bad = null, miss = 0; const el = h('div.bline');
+  const draw = () => { const rail = h('div.rail' + (bl.length ? '' : '.empty')), pool = h('div.pool'), put = (b, on) => h('button.chip.' + kind(b.t) + (bad === b.i ? '.bad' : ''), { type: 'button', on: () => { sfx(on ? 'back' : 'place'); bad = null; bl = on ? bl.filter(x => x !== b) : [...bl, b]; draw(); if (!on && bl.length === tg.length) setTimeout(test, 180); } }, b.t); if (bl.length) rail.append(...bl.map(b => put(b, 1))); else rail.append(h('span', 'ことばを タッチして ならべよう')); pool.append(...pool0.map(b => bl.includes(b) ? h('span.chip.gone', b.t) : put(b, 0))); el.replaceChildren(rail, pool); };
+  const test = () => { if (bl.length !== tg.length || !el.isConnected) return; const r = check(bl.map(b => b.t), tg); if (!r) { el.classList.add('done'); onOk(miss); return; } miss++; bad = bl[r.at]?.i; sfx('nope'); draw(); el.append(h('div.tip', TIPS[r.tip]?.[0] || TIPS.word[0], miss >= 3 && h('b.en', { style: 'display:block' }, sentence))); onMiss?.(miss); };
+  draw(); return el;
+}

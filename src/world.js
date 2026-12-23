@@ -18,14 +18,14 @@ const CAST = { king: 'buzz', queen: 'pearl', farmer: 'duke', scientist: 'doc', s
 export class World {
   constructor(stage) { this.st = stage; this.acts = null; this.reset({ star: 'max', type: 'big', lines: [] }); }
   reset(film) {
-    const st = this.st; st.stop(); st.clear(); this.film = film; this.star = this.pal = null; this.cre = {}; this.ppl = {}; this.mine = {}; this.place = null; this.eaten = null; this.slime = 0; this.temp = []; this.job = film.job || ''; this.fixed = 0; this.wx = null; this.stolen = 0;
-    this.home = { test: 'studio', star: 'studio', travel: 'studio', day: 'house', nature: 'savanna', big: 'house' }[film.type] || 'studio'; st.place && st.night(false);
+    const st = this.st; st.stop(); st.clear(); this.film = film; this.star = this.pal = null; this.cre = {}; this.ppl = {}; this.mine = {}; this.place = null; this.eaten = null; this.slime = 0; this.temp = []; this.job = film.job || ''; this.fixed = 0; this.wx = null; this.stolen = 0; this.hue = null; this.prod = null; this.pos = null;
+    this.home = { test: 'studio', star: 'studio', travel: 'studio', day: 'house', nature: 'savanna', big: 'house', riddle: 'quiz', party: 'house', treasure: 'map', cm: 'shop', me: 'studio', mem: 'house' }[film.type] || 'studio'; st.place && st.night(false);
   }
   palId() { if (this.film.pal) return this.film.pal; const i = FREE4.indexOf(this.film.star); return FREE4[(i + 1) % 4]; }
   me() { if (!this.star) { this.star = new Actor(this.film.star, this.job); this.star.at(-.5, .7, 0); } return this.star; }
-  friend() { if (!this.pal) { this.pal = new Actor(this.palId()); this.pal.at(.9, .55, 0); } return this.pal; }
+  friend() { if (!this.pal) { const id = this.palId(); if (id === 'meow') { const c = this.pal = new Creature('meow'); c.k *= 1.2; c.h *= 1.2; c.g.scale.setScalar(c.k); } else this.pal = new Actor(id); this.pal.at(.9, .55, 0); } return this.pal; }
   dress(job) { const o = this.me(), n = new Actor(this.film.star, job); n.at(o.x, o.z, o.ry); n.t = o.t; if (this.st.cast.has(o)) { this.off(o); this.st.add(n); } this.star = n; this.job = job; if (this.slime) this.paint(n, 0xb4f07c); return n; }
-  paint(a, c) { a.g.traverse(m => { if (m.material?.isMeshPhongMaterial && m.material.vertexColors) { m._m ||= m.material; m.material = c ? clayMat(c === 0xb4f07c ? { tint: c, shine: 80, spec: 0x667755 } : { tint: c }) : m._m; } }); }
+  paint(a, c, amt) { a.g.traverse(m => { if (m.material?.isMeshPhongMaterial && m.material.vertexColors) { m._m ||= m.material; m.material = c ? clayMat(c === 0xb4f07c ? { mix: 0x9be04a, amt: .55, shine: 80, spec: 0x667755 } : { mix: c, amt: amt ?? .8 }) : m._m; } }); }
   creature(key, adj, fresh) { if (this.cre[key] && !fresh) return this.cre[key]; if (this.cre[key]) this.off(this.cre[key]); const c = new Creature(NOUNS[key].en, { tint: COLORS[adj], scale: SIZE[adj] || 1 }); c.key = key; c.mood = MOODS[adj] || 'ok'; this.cre[key] = c; return c; }
   person(key, adj) { if (this.ppl[key]) return this.ppl[key]; const w = NOUNS[key].en, ks = Object.keys(STARS).filter(k => k !== this.film.star && k !== this.palId()); let id = CAST[w] || ks[w.length % ks.length]; if (!ks.includes(id)) id = ks[w.length % ks.length]; const a = new Actor(id, w); a.key = key; a.mood = MOODS[adj] || 'happy'; this.ppl[key] = a; return a; }
   thing(key, adj, o = {}) { const w = NOUNS[key]; return makeProp(w ? w.en : key, { tint: COLORS[adj], scale: (SIZE[adj] || 1) * (o.scale || 1) }); }
@@ -44,7 +44,7 @@ export class World {
   pic(id, cre) { return (this.pics ||= {})[id] ||= this.st.thumb(() => cre ? new Creature(id).g : makeProp(id)); }
   // set everything up for one sentence and return its timeline
   prepare(l, i = 0) {
-    const st = this.st, tl = new Timeline(); this.i = i; st.stop(); this.tidy(); st.wx = this.wx; if (!this.place) this.go(this.home); if (this.film.type === 'big' && !this.fixed) { const p = autoPlace(l); if (p && p !== this.place && !this.eaten) { this.set(p); } else if (i === 0) this.set(p || this.home); } if (l.p === 'lets' && SPORTY[l.o]) this.set(SPORTY[l.o]); if (this.slime && ++this.slime > 4) { this.slime = 0; this.paint(this.me(), 0); } st.night(false); const me = this.me(); me.mood = me.mood || 'ok';
+    const st = this.st, tl = new Timeline(); this.i = i; st.stop(); this.tidy(); st.wx = this.wx; if (!this.place) this.go(this.home); if (/^(big|mem)$/.test(this.film.type) && !this.fixed) { const p = autoPlace(l); if (p && p !== this.place && !this.eaten) { this.set(p); } else if (i === 0) this.set(p || this.home); } if (l.p === 'lets' && SPORTY[l.o]) this.set(SPORTY[l.o]); if (this.slime && ++this.slime > 4) { this.slime = 0; this.paint(this.me(), 0); } st.night(false); const me = this.me(); me.mood = me.mood || 'ok';
     if (this.eaten && (!l.s || l.s === 'I' || l.s === 'We') && !/^was/.test(l.p)) this.spit(tl);
     this.acts[l.p](this, l, tl); if (l.m && l.o !== 'me' && !this.isJob(l.o)) this.crowd(l, tl); return tl;
   }
