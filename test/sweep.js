@@ -1,0 +1,10 @@
+// plays every sentence pattern with every option once, looking for errors (no drawing)
+import { Stage } from '../src/stage.js'; import { World } from '../src/world.js'; import { ACT } from '../src/acts.js'; import { PAT, say, finish, slotList, group, adjFor } from '../src/english.js'; import { STARS } from '../src/stars.js';
+const c = document.createElement('canvas'); document.body.append(c); const st = new Stage(c), w = new World(st); w.acts = ACT;
+window.sweep = async (from, to) => { const bad = [], jobs = []; const ss = Object.keys(STARS);
+  for (const [p, P] of Object.entries(PAT)) { const opts = []; const main = P.slots.filter(s => !s[2]); const val = s => { const L = slotList(s); return L.pick ? L.pick.flatMap(group) : Array.isArray(L) ? L : Object.keys(L); };
+    if (!main.length) opts.push({}); else { const long = main.map(val), n = Math.max(...long.map(a => a.length)); for (let i = 0; i < n * (main.length > 1 ? 2 : 1); i++) { const o = {}; main.forEach((s, j) => o[s[0]] = long[j][(i * (j ? 7 : 1) + (i / n | 0)) % long[j].length]); if (p === 'neat' && o.o === o.x) continue; opts.push(o); } }
+    opts.forEach((o, i) => { const a = o.o && P.slots.find(s => s[0] === 'adj') && adjFor(o.o); if (a?.length && i % 2) o.adj = a[i % a.length]; if (P.who) o.s = ['I', 'We', 'lion', 'ghost', 'king', 'shark', 'robot', 'dog'][i % 8]; if (o.s === o.o) o.s = 'I'; jobs.push([P.film, { p, ...o }, ss[i % 14]]); }); }
+  window.total = jobs.length;
+  for (let i = from; i < Math.min(to, jobs.length); i++) { const [type, l, star] = jobs[i], film = { type, star, lines: [l] }; let t = ''; const e0 = window.errs?.length; try { t = say(l, film); w.reset(film); const tl = w.prepare(finish(l, film, 0), 0); st.play(tl); let n = 0; while (st.tl && n++ < 400) st.update(1 / 15); if (n > 390) bad.push(t + ' :: too long'); for (const a of st.cast) if ([a.x, a.z, a.g.position.y].some(v => !isFinite(v))) bad.push(t + ' :: NaN'); if (!/\.|!/.test(t) || /undefined/.test(t)) bad.push(t); } catch (e) { bad.push(`${t || JSON.stringify(l)} :: ${e.message} ${e.stack.split('\n')[1]}`); } if (i % 10 === 0) await 0; }
+  return bad; };

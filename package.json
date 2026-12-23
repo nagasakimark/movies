@@ -1,0 +1,3 @@
+{ "name": "action-movies", "private": true, "type": "module",
+  "scripts": { "build": "node build.mjs", "check": "node test/grammar.mjs" },
+  "devDependencies": { "three": "0.188.0", "esbuild": "0.28.2", "qrcode-generator": "1.4.4", "@fontsource/m-plus-rounded-1c": "*", "@fontsource/bowlby-one": "*", "@fontsource/baloo-2":"*" } }

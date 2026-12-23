@@ -1,0 +1,12 @@
+import sys,json,asyncio
+from playwright.async_api import async_playwright
+films=json.load(open(sys.argv[1]))
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    pg=await b.new_page(viewport={'width':1600,'height':900}); pg.on('console',lambda m:print('LOG',m.text[:600]) if 'GPU stall' not in m.text and 'GL Driver' not in m.text else None); pg.on('pageerror',lambda e:print('ERR',str(e)[:900]))
+    await pg.set_content('<body style="margin:0;background:#fff"></body>'); await pg.add_script_tag(path='shots/play.js')
+    for n,f in films.items():
+      r=await pg.evaluate('f=>sheet(f)',f); await pg.locator('.sh').screenshot(path=f'shots/{n}.png'); print(n,r)
+    await b.close()
+asyncio.run(main())
