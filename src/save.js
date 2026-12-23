@@ -5,7 +5,7 @@ export const FREE_STARS = ['max', 'luna', 'zoe', 'betty'];
 const fresh = () => ({ v: 1, grade: 0, name: null, films: [], words: {}, pats: {}, un: [], stars: [...FREE_STARS], tickets: 0, decor: [], sound: true, music: true, fans: 0, awards: [], lost: 0, tips: {}, n: 0, seen: {} });
 export let S = fresh(); export const T = { teacher: false };
 const ok = o => o && typeof o === 'object' && o.v === 1 && Array.isArray(o.films);
-export function load() { try { const o = JSON.parse(localStorage.getItem(KEY)); if (ok(o)) S = Object.assign(fresh(), o); } catch { } return S; }
+export function load() { try { const o = JSON.parse(localStorage.getItem(KEY)); if (ok(o)) S = Object.assign(fresh(), o); S.decor = S.decor.map(d => d === 'fountain' ? 'camera' : d === 'tram' ? 'shark' : d); } catch { } return S; }
 export function save() { if (T.guest) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { try { for (const f of S.films.slice(0, -6)) delete f.pic; localStorage.setItem(KEY, JSON.stringify(S)); } catch { } } }
 export function wipe() { S = fresh(); try { localStorage.removeItem(KEY); } catch { } }
 export const rnd = a => a[Math.random() * a.length | 0], shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
