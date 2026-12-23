@@ -44,10 +44,12 @@ export class World {
   pic(id, cre) { return (this.pics ||= {})[id] ||= this.st.thumb(() => cre ? new Creature(id).g : makeProp(id)); }
   // set everything up for one sentence and return its timeline
   prepare(l, i = 0) {
-    const st = this.st, tl = new Timeline(); this.i = i; st.stop(); this.tidy(); st.wx = this.wx; if (!this.place) this.go(this.home); if (this.film.type === 'big' && !this.fixed) { const p = autoPlace(l); if (p && p !== this.place && !this.eaten) { this.set(p); } else if (i === 0) this.set(p || this.home); } if (this.slime && ++this.slime > 4) { this.slime = 0; this.paint(this.me(), 0); } st.night(false); const me = this.me(); me.mood = me.mood || 'ok';
+    const st = this.st, tl = new Timeline(); this.i = i; st.stop(); this.tidy(); st.wx = this.wx; if (!this.place) this.go(this.home); if (this.film.type === 'big' && !this.fixed) { const p = autoPlace(l); if (p && p !== this.place && !this.eaten) { this.set(p); } else if (i === 0) this.set(p || this.home); } if (l.p === 'lets' && SPORTY[l.o]) this.set(SPORTY[l.o]); if (this.slime && ++this.slime > 4) { this.slime = 0; this.paint(this.me(), 0); } st.night(false); const me = this.me(); me.mood = me.mood || 'ok';
     if (this.eaten && (!l.s || l.s === 'I' || l.s === 'We') && !/^was/.test(l.p)) this.spit(tl);
-    this.acts[l.p](this, l, tl); return tl;
+    this.acts[l.p](this, l, tl); if (l.m && l.o !== 'me' && !this.isJob(l.o)) this.crowd(l, tl); return tl;
   }
+  // "I saw lions.": a few more come along
+  crowd(l, tl) { const n = NOUNS[l.o]; [[-2.7, -.9], [3.4, -1.1], [.3, -1.6]].forEach(([x, z], i) => tl.at(1.1 + i * .22, () => { if (n.cls === 'animal') { const c = this.extra(n.en, x, z, x > 0 ? -.3 : .3, { tint: COLORS[l.adj], scale: (SIZE[l.adj] || 1) * .85 }); pose(c, 'cheer'); } else this.add(this.thing(l.o, l.adj), x, 0, z, .3); this.st.burst('star', V(x, .8, z + .6), 6); this.st.sfx('pop'); })); }
   tidy() { const st = this.st; for (const o of this.temp) st.remove(o); this.temp = []; st.bits.forEach(b => b.clear()); st.crewShow(false); for (const a of [this.star, this.pal, ...Object.values(this.cre), ...Object.values(this.ppl)]) if (a) { a.look = null; pose(a, 'idle'); a.g.scale.setScalar(a.k); a.drop(); if (a.star) { a.head.scale.setScalar(1); if (a.bigM) a.bigM.visible = false; const h = a.L.job ? null : STARS[a.id].hat; if (!a.L.job && !a.keepHat) { a.hatSlot.clear(); if (h) a.wear(h); } } } }
   play(l, i) { return this.st.play(this.prepare(l, i)); }
   spit(tl) {
