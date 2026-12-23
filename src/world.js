@@ -36,7 +36,7 @@ export class World {
   off(a) { if (a) { this.st.cast.delete(a); a.g.removeFromParent(); } }
   add(o, x, y, z, ry = 0) { this.st.put(o, x, y, z, ry); this.temp.push(o); return o; }
   only(...k) { for (const a of [...this.st.cast]) if (!k.includes(a)) this.off(a); }
-  set(p) { this.place = p; this.st.setPlace(p); }
+  set(p) { this.place = p; this.st.setPlace(p); const a = this.star; if (p !== 'space' && a?.keepHat) { a.keepHat = 0; a.hatSlot.clear(); const h = STARS[a.id].hat; if (!a.L.job && h) a.wear(h); } }
   go(p) { if (this.place !== p) this.only(); this.set(p); }
   attach(a, obj, part = 'head') { const g = part === 'head' ? (a.head || a.hd) : (a.body?.isGroup ? a.body : a.b); g.add(obj); this.temp.push(obj); return obj; }
   held(a, obj, big) { const h = Math.max(H(obj), (obj.userData?.w || 0) * .8), cap = big || (a.star ? .72 : .66); if (h > cap) obj.scale.multiplyScalar(cap / h); const hh = Math.min(H(obj), cap * H(obj) / h); a.hold(obj, 'both', a.star ? [0, -hh * .42, .1] : [0, -hh * .3, .08]); return obj; }

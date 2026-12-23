@@ -33,17 +33,17 @@ const N = c => ({ pick: c }), any = ['food', 'thing', 'animal'];
    slot types: noun (with groups), adj?, or a word list */
 export const PAT = {
   // ---- Screen Test (Let's Try 1-2) ----
-  hello: { film: 'test', u: "Let's Try 1 Unit 1", ic: 'wave', en: (l, f) => `Hello! I'm ${STARS[f.star].en}.`, ja: (l, f) => `こんにちは！わたしは ${STARS[f.star].ja}です。`, show: "Hello! I'm ~.", sj: 'あいさつ', slots: [] },
-  feel: { film: 'test', u: "Let's Try 1 Unit 2", ic: 'feel', en: l => `I'm ${l.w}.`, ja: l => `わたしは ${FEEL[l.w].ja}。`, show: "I'm ~.", sj: 'きもち', slots: [['w', FEEL]] },
-  like: { film: 'test', u: "Let's Try 1 Unit 4", ic: 'love', en: l => `I like ${plural(l.o)}.`, ja: l => `わたしは ${NOUNS[l.o].ja}が すきです。`, show: 'I like ~.', sj: 'すきなもの', slots: [['o', N(['food', 'animal', 'sport'])]] },
-  dont: { film: 'test', u: "Let's Try 1 Unit 4", ic: 'yuck', en: l => `I don't like ${plural(l.o)}.`, ja: l => `わたしは ${NOUNS[l.o].ja}が すきではありません。`, show: "I don't like ~.", sj: 'にがてなもの', slots: [['o', N(['food', 'animal'])]] },
-  have: { film: 'test', u: "Let's Try 2 Unit 5", ic: 'have', en: l => `I have ${np(l.o, l)}.`, ja: l => `わたしは ${npJa(l.o, l)}を もっています。`, show: 'I have ~.', sj: 'もっているもの', slots: [['o', N(['thing', 'animal', 'food'])], ['adj', ADJ, 1]] },
-  count: { film: 'test', u: "Let's Try 1 Unit 3", ic: 'count', en: l => `I have ${l.n} ${NOUNS[l.o].pl}.`, ja: l => `わたしは ${NOUNS[l.o].ja}を ${howMany(l.o, l.n)} もっています。`, show: 'I have three ~s.', sj: 'いくつ？', slots: [['n', NUM], ['o', N(['countfood', 'countthing'])]] },
-  want: { film: 'test', u: "Let's Try 2 Unit 7", ic: 'want', en: l => `I want ${np(l.o, l)}.`, ja: l => `わたしは ${npJa(l.o, l)}が ほしいです。`, show: 'I want ~.', sj: 'ほしいもの', slots: [['o', N(['food', 'thing', 'animal'])], ['adj', ADJ, 1]] },
-  wx: { film: 'test', u: "Let's Try 2 Unit 2", ic: 'wx', en: l => `It's ${l.w}.`, ja: l => `${WX[l.w].ja}です。`, show: "It's ~.", sj: '天気', slots: [['w', WX]] },
-  time: { film: 'test', u: "Let's Try 2 Unit 4", ic: 'time', en: l => `It's ${l.w}.`, ja: l => `${TIMES[l.w].ja}です。`, show: "It's ~ time.", sj: 'なんの時間？', slots: [['w', TIMES]] },
-  whats: { film: 'test', u: "Let's Try 1 Unit 8", ic: 'whats', en: l => `What's this? It's ${np(l.o, l)}!`, ja: l => `これは なに？ ${npJa(l.o, l)}だ！`, show: "What's this? It's ~!", sj: 'これ、なに？', slots: [['o', N(['animal', 'thing', 'food'])], ['adj', ADJ, 1]] },
-  lets: { film: 'test', u: "Let's Try 2 Unit 2", ic: 'play', en: l => `Let's play ${NOUNS[l.o].en}.`, ja: l => `${NOUNS[l.o].ja}を しよう。`, show: "Let's play ~.", sj: 'あそぼう！', slots: [['o', N(['sport', 'game'])]] },
+  hello: { film: 'test', u: "Let's Try! 1 Unit 1", ic: 'wave', en: (l, f) => `Hello! I'm ${STARS[f.star].en}.`, ja: (l, f) => `こんにちは！わたしは ${STARS[f.star].ja}です。`, show: "Hello! I'm ~.", sj: 'あいさつ', slots: [] },
+  feel: { film: 'test', u: "Let's Try! 1 Unit 2", ic: 'feel', en: l => `I'm ${l.w}.`, ja: l => `わたしは ${FEEL[l.w].ja}。`, show: "I'm ~.", sj: 'きもち', slots: [['w', FEEL]] },
+  like: { film: 'test', u: "Let's Try! 1 Unit 4", ic: 'love', en: l => `I like ${plural(l.o)}.`, ja: l => `わたしは ${NOUNS[l.o].ja}が すきです。`, show: 'I like ~.', sj: 'すきなもの', slots: [['o', N(['food', 'animal', 'sport'])]] },
+  dont: { film: 'test', u: "Let's Try! 1 Unit 4", ic: 'yuck', en: l => `I don't like ${plural(l.o)}.`, ja: l => `わたしは ${NOUNS[l.o].ja}が すきではありません。`, show: "I don't like ~.", sj: 'にがてなもの', slots: [['o', N(['food', 'animal'])]] },
+  have: { film: 'test', u: "Let's Try! 2 Unit 5", ic: 'have', en: l => `I have ${np(l.o, l)}.`, ja: l => `わたしは ${npJa(l.o, l)}を もっています。`, show: 'I have ~.', sj: 'もっているもの', slots: [['o', N(['thing', 'animal', 'food'])], ['adj', ADJ, 1]] },
+  count: { film: 'test', u: "Let's Try! 1 Unit 3", ic: 'count', en: l => `I have ${l.n} ${NOUNS[l.o].pl}.`, ja: l => `わたしは ${NOUNS[l.o].ja}を ${howMany(l.o, l.n)} もっています。`, show: 'I have three ~s.', sj: 'いくつ？', slots: [['n', NUM], ['o', N(['countfood', 'countthing'])]] },
+  want: { film: 'test', u: "Let's Try! 2 Unit 7", ic: 'want', en: l => `I want ${np(l.o, l)}.`, ja: l => `わたしは ${npJa(l.o, l)}が ほしいです。`, show: 'I want ~.', sj: 'ほしいもの', slots: [['o', N(['food', 'thing', 'animal'])], ['adj', ADJ, 1]] },
+  wx: { film: 'test', u: "Let's Try! 2 Unit 2", ic: 'wx', en: l => `It's ${l.w}.`, ja: l => `${WX[l.w].ja}です。`, show: "It's ~.", sj: '天気', slots: [['w', WX]] },
+  time: { film: 'test', u: "Let's Try! 2 Unit 4", ic: 'time', en: l => `It's ${l.w}.`, ja: l => `${TIMES[l.w].ja}です。`, show: "It's ~ time.", sj: 'なんの時間？', slots: [['w', TIMES]] },
+  whats: { film: 'test', u: "Let's Try! 1 Unit 8", ic: 'whats', en: l => `What's this? It's ${np(l.o, l)}!`, ja: l => `これは なに？ ${npJa(l.o, l)}だ！`, show: "What's this? It's ~!", sj: 'これ、なに？', slots: [['o', N(['animal', 'thing', 'food'])], ['adj', ADJ, 1]] },
+  lets: { film: 'test', u: "Let's Try! 2 Unit 2", ic: 'play', en: l => `Let's play ${NOUNS[l.o].en}.`, ja: l => `${NOUNS[l.o].ja}を しよう。`, show: "Let's play ~.", sj: 'あそぼう！', slots: [['o', N(['sport', 'game'])]] },
   // ---- Star Trailer (New Horizon 5) ----
   this: { film: 'star', u: 'New Horizon 5 Unit 4', ic: 'this', en: (l, f) => `This is ${STARS[f.star].en}.`, ja: (l, f) => `こちらは ${STARS[f.star].ja}です。`, show: 'This is ~.', sj: 'しょうかい', slots: [] },
   is: { film: 'star', u: 'New Horizon 5 Unit 4', ic: 'brave', en: (l, f) => `${pron(f)} is ${l.w}.`, ja: (l, f) => `${pj(f)}は ${PERSON[l.w].ja}です。`, show: 'P is ~.', sj: 'どんな人？', slots: [['w', PERSON]] },

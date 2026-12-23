@@ -1,5 +1,5 @@
 // plays every sentence pattern with every option once, looking for errors (no drawing)
-import { Stage } from '../src/stage.js'; import { World } from '../src/world.js'; import { ACT } from '../src/acts.js'; import '../src/acts2.js'; import { PAT, say, finish, slotList, group, adjFor } from '../src/english.js'; import { STARS } from '../src/stars.js';
+import { Stage } from '../src/stage.js'; import { World } from '../src/world.js'; import { ACT } from '../src/acts.js'; import '../src/acts2.js'; import '../src/acts3.js'; import { PAT, say, finish, slotList, group, adjFor } from '../src/english.js'; import { STARS } from '../src/stars.js';
 const c = document.createElement('canvas'); document.body.append(c); const st = new Stage(c), w = new World(st); w.acts = ACT;
 window.sweep = async (from, to) => { const bad = [], jobs = []; const ss = Object.keys(STARS);
   for (const [p, P] of Object.entries(PAT)) { const opts = []; const main = P.slots.filter(s => !s[2]); const val = s => { const L = slotList(s); return L.pick ? L.pick.flatMap(group) : Array.isArray(L) ? L : Object.keys(L); };

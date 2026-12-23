@@ -1,6 +1,6 @@
 // Short scenes with Biff and Director Meow: the characters stand on a set and speak easy English.
 import * as T3 from 'three'; import { h, $, btn, ic, en, screen, wait } from './ui.js'; import { G, view, halt, sfx, music, K, pose } from './game.js'; import { S, FREE_STARS, rivalName } from './save.js'; export { rivalName }; import { kana } from './kana.js'; import { Creature } from './creature.js';
-const NAME = { biff: 'Biff', meow: 'Director Meow', me: 'You' }, V = (x, y, z) => new T3.Vector3(x, y, z); const VOICE = { biff: 'bark', meow: 'squeak', me: 'pop' };
+const NAME = { biff: 'Biff', meow: 'Director Meow', me: 'You' }, V = (x, y, z) => new T3.Vector3(x, y, z); const VOICE = { biff: 'bark', meow: 'meow', me: 'pop' };
 // lines: [who, English, Japanese, pose, sound]  or  { ask: [[English, Japanese], ...] }  or a function to run
 export function talk(lines, o = {}) {
   return new Promise(res => {
