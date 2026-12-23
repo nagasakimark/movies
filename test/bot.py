@@ -2,7 +2,7 @@ from ui import *
 import random,sys
 w,h,types,seed=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3].split(','),int(sys.argv[4]); tag=sys.argv[5]; random.seed(seed)
 with P() as p:
-    br,g=start(p,w,h,touch=True); g.wait_for_selector('.start .btn.huge'); S=lambda n:g.screenshot(path=f'shots/{tag}{n}.png'); g.wait_for_timeout(500); S('0'); tap(g,'.start .btn.huge'); S('1'); tap(g,'.grade',2,1500); S('2'); tap(g,'.btn.go',0,1500); S('3'); tap(g,'.spot.film',0,1500); S('4'); tap(g,'.rq',1,1500); S('5'); tap(g,'.cast .btn.huge',0,1500); S('6')
+    br,g=start(p,w,h,touch=True); g.wait_for_selector('.start .btn.huge'); S=lambda n:g.screenshot(path=f'shots/{tag}{n}.png'); g.wait_for_timeout(500); S('0'); tap(g,'.start .btn.huge'); S('1'); tap(g,'.grade',int(sys.argv[6]) if len(sys.argv)>6 else 2,1500); S('2'); tap(g,'.btn.go',0,1500); S('3'); tap(g,'.spot.film',0,1500); S('4'); tap(g,'.rq',1,1500); S('5'); tap(g,'.cast .btn.huge',0,1500); S('6')
     vis="(s)=>[...document.querySelectorAll(s)].filter(x=>!x.disabled&&x.getClientRects().length).length"
     for k,t in enumerate(types):
         if k: g.evaluate("(t)=>{__a.S().help='';__a.make({type:t,star:['max','luna','zoe','betty'][Math.random()*4|0],lines:[]})}",t); g.wait_for_timeout(1500)
