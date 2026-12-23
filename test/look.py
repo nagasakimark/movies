@@ -1,7 +1,11 @@
-from ui import *
+# one picture of every important screen:  look.py W H tag
+from robot import *
+W,H,tag=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]
+L=[('report',"(()=>{const f=__a.randomFilm('mem',5);f.title={t:'st'};f.genre='comedy';f.goals=['n:5','v:4'];__a.show.report(f,{},()=>{},2)})()",5000),('choose',"__a.choose()",1500),('last',"__a.S().story.last=1;__a.S().ch=5;__a.S().cs=99;__a.hub();setTimeout(()=>document.querySelector('.cta')?.click(),400)",2500),('shop',"__a.S().ch=1;__a.shop()",1500),('records',"__a.records()",1500),('lost',"__a.lost()",2500),('theater',"__a.theater()",1500),('prize',"__a.show.prizeScreen&&__a.show.prizeScreen(()=>{})",1500),('rank',"__a.story.rankUp?__a.story.rankUp(['travel'],60,()=>{}):0",1500),('write',"__a.make({type:'travel',star:'max',goals:['n:5','v:4'],lines:[{p:'welcome',o:'Japan'}]})",3000),('party',"__a.make({type:'party',star:'max',goals:['n:5','v:4'],lines:[]})",2500),('teacher',"__a.teacherPage()",1200)]
 with P() as p:
-    br,g=start(p); g.wait_for_selector('.start .btn.huge'); g.wait_for_timeout(800); S=lambda n:g.screenshot(path=f'shots/q{n}.png')
-    g.evaluate("()=>{const s=__a.S();s.grade=6;s.name=['blue','penguin'];s.pats={}}"); g.evaluate("__a.choose()"); g.wait_for_timeout(2500); S(1); tap(g,'.rq',0,2500); S(2)
-    g.evaluate("__a.make({type:'big',star:'luna',lines:[]})"); g.wait_for_timeout(3500); S(3); tap(g,'.pats .card',2,1800); S(4); tap(g,'.words .card',3,1300); S(5); tap(g,'.btn.go',0,3800); S(6)
-    g.evaluate("""()=>{const f={type:'big',star:'luna',lines:[{p:'went',o:'at beach'},{p:'saw',o:'shark',adj:'red'},{p:'ate',s:'shark',o:'me'},{p:'was',w:'scary'}]};__a.make(f)}"""); g.wait_for_timeout(2500); S(7)
-    br.close()
+    br,g=start(p,W,H,touch=True); g.wait_for_selector('#boot',state='detached'); g.evaluate("()=>{const S=__a.S();S.grade=5;S.name=['pink','panda'];S.story={pro:1};S.n=6;S.tickets=300;for(let i=0;i<5;i++){const f=__a.randomFilm('star',5);f.title={t:'st'};f.stars=3+i%3;f.aud=999;S.films.push(f)};window.__fast=3}")
+    for n,js,ms in L:
+        if len(sys.argv)>4 and n not in sys.argv[4:]: continue
+        try: g.evaluate("()=>{"+js+"}"); g.wait_for_timeout(ms); g.screenshot(path=f'shots/{tag}_{n}.png'); print(n,g.evaluate("""()=>{const o=[];document.querySelectorAll('#ui *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.right>innerWidth+3||r.left<-3)&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('.live,.spots,.strip,.stage,.rays,.tabs'))o.push(e.className||e.tagName)});return [...new Set(o)].slice(0,6)}"""))
+        except Exception as e: print(n,'ERR',str(e)[:200])
+    print(g.errs); br.close()
