@@ -1,0 +1,7 @@
+from ui import *
+with P() as p:
+    br,g=start(p); g.wait_for_selector('.start .btn.huge'); print('to title ms',g.evaluate("Math.round(performance.now())")); g.wait_for_timeout(500)
+    print(g.evaluate("""async()=>{const s=__a.S();s.grade=6;s.name=['blue','penguin'];const G=__a.G,R=G.st.R,o=[];const m=(n,k=60)=>{const st=G.st,obj=G.mode==='lot'?G.lot:st;let t=performance.now();for(let i=0;i<k;i++)obj.update(.016);const u=(performance.now()-t)/k;t=performance.now();for(let i=0;i<10;i++)obj.render();o.push([n,'update ms '+u.toFixed(2),'render cpu '+((performance.now()-t)/10).toFixed(1),'calls '+R.info.render.calls,'ktri '+Math.round(R.info.render.triangles/1000)])};
+     m('lot');const f={type:'big',star:'luna',lines:[{p:'went',o:'at savanna'},{p:'saw',o:'elephant',adj:'big'},{p:'played',o:'soccer'},{p:'went',o:'at town'},{p:'ate',o:'pizza'},{p:'went',o:'at zoo'}]};
+     let t=performance.now();__a.make(f);o.push('open write '+Math.round(performance.now()-t));for(let i=0;i<6;i++){t=performance.now();const G2=G;G.st.stop();G.w.reset(f);for(let j=0;j<i;j++){const tl=G.w.prepare(f.lines[j],j);tl.t=0;tl.sorted=0;let n=0;while(tl.step(.12)&&n++<200);}const a=performance.now();const tl=G.w.prepare(f.lines[i],i);const b=performance.now();G.st.play(tl);m(__a.show?JSON.stringify(f.lines[i]):'',60);o.push('seek '+Math.round(a-t)+' prepare '+Math.round(b-a));}
+     o.push(R.info.memory.geometries+' geos '+R.info.memory.textures+' tex');return o.map(x=>JSON.stringify(x)).join('\\n')}""")); br.close()
