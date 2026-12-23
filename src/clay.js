@@ -96,7 +96,7 @@ const mats = {};
 export function clayMat(o = {}) {
   const key = JSON.stringify(o); if (mats[key]) return mats[key];
   const m = new T.MeshPhongMaterial({ vertexColors: true, specular: o.spec ?? 0x2a2622, shininess: o.shine ?? 28, side: o.two ? T.DoubleSide : T.FrontSide, transparent: !!o.op, opacity: o.op ?? 1, color: o.dye ?? o.tint ?? 0xffffff, emissive: o.glow ?? 0 });
-  if (o.dye !== undefined) m.customProgramCacheKey = () => 'dye'; m.onBeforeCompile = s => { if (o.dye !== undefined) s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', 'float dl=dot(vColor.rgb,vec3(.3,.55,.15));diffuseColor.rgb=mix(diffuseColor.rgb*(dl*.95+.3),vec3(dl),smoothstep(.75,1.,dl)*.35);'); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float rim=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),3.);outgoingLight+=diffuseColor.rgb*rim*.55+vec3(.06,.05,.04)*rim;\n#include <opaque_fragment>`); };
+  if (o.dye !== undefined) m.customProgramCacheKey = () => 'dye'; m.onBeforeCompile = s => { if (o.dye !== undefined) s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', 'float dl=dot(vColor.rgb,vec3(.3,.55,.15));vec3 dk=diffuseColor.rgb/max(vColor.rgb,vec3(.001));diffuseColor.rgb=mix(dk*(dl*.75+.3),vec3(dl)*.98,smoothstep(.25,.95,dl)*.75);'); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float rim=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),3.);outgoingLight+=diffuseColor.rgb*rim*.55+vec3(.06,.05,.04)*rim;\n#include <opaque_fragment>`); };
   return mats[key] = m;
 }
 export const clayMesh = (geo, o) => { const m = new T.Mesh(geo, clayMat(o)); m.castShadow = true; m.receiveShadow = true; return m; };

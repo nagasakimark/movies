@@ -1,0 +1,3 @@
+import { Stage } from '../src/stage.js'; import { Lot, DECOR } from '../src/lot.js';
+const c = document.createElement('canvas'); c.style = 'width:1366px;height:598px;display:block'; document.body.append(c);
+window.go = async all => { const st = new Stage(c); st.size(1366, 598); const l = new Lot(st); l.setStudio('Blue Penguin', 'penguin', '#2f7fe8'); l.setDecor(all ? Object.keys(DECOR) : []); l.setPeople(['max', 'luna', 'zoe', 'betty'], ['dog', 'penguin']); window.l = l; const t = performance.now(); for (let i = 0; i < 40; i++) l.update(.1); l.render(); st.R.render(l.S, l.cam); return [Math.round(performance.now() - t), st.R.info.render.calls, st.R.info.render.triangles]; };
