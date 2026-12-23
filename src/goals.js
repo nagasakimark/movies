@@ -32,6 +32,8 @@ export function goal(id, type, f = { star: 'max' }, own) {
   return t && { id, en, ja: kana(ja), t, word };
 }
 const rnd = a => a[Math.random() * a.length | 0], shuffle = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+const TW = { go: 'x:right', turn: 'x:left', here: 'x:place2', hby: 'x:found' };
+export const wishFor = (type, p) => { const r = R[type].find(r => r[0] === 'p' && r.split('|')[0].slice(2).split(',').includes(p)); return r ? r.split('|')[0] : (type === 'treasure' && TW[p]) || 'p:' + p; };
 export const wishes = (type, g) => R[type].map(r => r.split('|')[0]).filter(id => id[0] !== 'p' || id.slice(2).split(',').some(p => (PAT[p].g || 0) <= g));
 // two language goals for this film. `rankOf(p)`: how well the student knows a sentence (0-3)
 export function pickGoals(type, g, rankOf, wish, helpLevel, n) {
